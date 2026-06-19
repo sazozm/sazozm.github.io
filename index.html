@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Саши ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle, #3d0006 0%, #1a0003 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(255, 50, 75, 0.15) 0%, rgba(0,0,0,0) 70%);
+            animation: candleFlicker 5s infinite alternate ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes candleFlicker {
+            0% { opacity: 0.7; transform: scale(0.99); }
+            50% { opacity: 1; transform: scale(1.01); }
+            100% { opacity: 0.8; transform: scale(0.99); }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 450px;
+            min-height: 550px;
+        }
+
+        #cat-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            margin-bottom: 0px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0px 25px;
+            border-radius: 24px;
+            border: 0px solid rgba(255, 255, 255, 0);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+            transition: max-height 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                        opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+                        padding 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                        border-width 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                        border-color 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                        box-shadow 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                        margin-bottom 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        #cat-container.visible {
+            opacity: 1;
+            max-height: 480px;
+            padding: 25px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        #cat-image {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 3px solid #ff3b56;
+            opacity: 1;
+            transition: border-color 1s ease, box-shadow 1s ease, opacity 0.3s ease;
+        }
+
+        #cat-image.happy-glow {
+            border-color: #ffd700;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.45), 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        #cat-text {
+            font-family: 'Marck Script', cursive;
+            font-size: 34px;
+            color: #ff4d6d;
+            margin-top: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1px;
+        }
+
+        #main-button {
+            position: relative;
+            overflow: hidden; 
+            background: linear-gradient(135deg, #7a000d 0%, #b3001e 50%, #d90429 100%);
+            color: #ffffff;
+            border: 2px solid #ffd700;
+            padding: 16px 55px;
+            font-size: 26px;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2), 
+                        0 8px 25px rgba(184, 0, 31, 0.4),
+                        inset 0 0 12px rgba(255, 215, 0, 0.15);
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
+                        background 0.5s ease, 
+                        box-shadow 0.5s ease,
+                        border-color 0.5s ease;
+            outline: none;
+            font-weight: bold;
+            user-select: none;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+        }
+
+        #main-button::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%;
+            width: 30%; height: 200%;
+            background: linear-gradient(to right, 
+                rgba(255, 215, 0, 0) 0%, 
+                rgba(255, 215, 0, 0.45) 50%, 
+                rgba(255, 215, 0, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: goldShimmer 4.5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes goldShimmer {
+            0% { left: -60%; }
+            30% { left: 130%; }
+            100% { left: 130%; }
+        }
+
+        #main-button:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4), 
+                        0 12px 30px rgba(255, 77, 109, 0.5),
+                        inset 0 0 15px rgba(255, 215, 0, 0.35);
+            border-color: #ffe57f;
+        }
+
+        @keyframes buttonBlurOut {
+            0% { opacity: 1; filter: blur(0px); transform: scale(1); }
+            100% { opacity: 0; filter: blur(10px); transform: scale(0.85); }
+        }
+
+        .btn-fade-out {
+            animation: buttonBlurOut 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            pointer-events: none;
+        }
+
+        .heart-button {
+            background: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-size: 130px !important;
+            padding: 0 !important;
+            line-height: 1 !important;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 0 25px rgba(255, 0, 50, 0.6));
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        }
+
+        .heart-button::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        @keyframes heartPulse {
+            0% { transform: scale(var(--curr-scale, 1)); filter: drop-shadow(0 0 20px rgba(255, 0, 50, 0.5)); }
+            50% { transform: scale(calc(var(--curr-scale, 1) * 1.07)); filter: drop-shadow(0 0 35px rgba(255, 0, 50, 0.7)); }
+            100% { transform: scale(var(--curr-scale, 1)); filter: drop-shadow(0 0 20px rgba(255, 0, 50, 0.5)); }
+        }
+
+        .pulse-active {
+            animation: heartPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes heartSoftWave {
+            0% { transform: scale(var(--curr-scale)); filter: drop-shadow(0 0 25px rgba(255, 0, 50, 0.6)); }
+            40% { transform: scale(calc(var(--curr-scale) * 1.16)); filter: drop-shadow(0 0 45px rgba(255, 0, 50, 0.95)); }
+            100% { transform: scale(var(--curr-scale)); filter: drop-shadow(0 0 25px rgba(255, 0, 50, 0.6)); }
+        }
+
+        .soft-wave {
+            animation: heartSoftWave 0.55s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        }
+
+        #full-screen-love {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #4a0008 0%, #100002 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+        }
+
+        #full-screen-love.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .roses-frame {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 85px;
+            opacity: 0;
+            user-select: none;
+        }
+
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .star-decor {
+            color: #ffe066;
+            font-size: 1.6vw;
+            letter-spacing: 6px;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.7));
+            margin: 12px 0;
+        }
+
+        .rose-side {
+            font-size: 6vw;
+            filter: drop-shadow(0 0 25px rgba(255, 42, 75, 0.7));
+            animation: roseSway 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes roseSway {
+            0% { transform: rotate(-8deg) scale(0.95); }
+            100% { transform: rotate(12deg) scale(1.05); }
+        }
+
+        @keyframes textShimmer {
+            0% { background-position: -200% center; }
+            35% { background-position: 200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        #full-screen-love-text {
+            font-family: 'Great Vibes', 'Marck Script', cursive;
+            font-size: 9vw;
+            text-align: center;
+            line-height: 1.2;
+            opacity: 0;
+            padding: 10px 50px; 
+            
+            background: linear-gradient(
+                110deg, 
+                #ff7da0 0%, 
+                #ffb3c6 25%,
+                #ffffff 50%,
+                #ffb3c6 75%,
+                #ff7da0 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            animation: textShimmer 4s infinite linear;
+            
+            filter: drop-shadow(0 0 10px rgba(255, 125, 160, 0.95)) 
+                    drop-shadow(0 0 25px rgba(255, 42, 75, 0.8))
+                    drop-shadow(0 0 40px rgba(255, 255, 255, 0.5));
+        }
+
+        @media (max-width: 600px) {
+            #full-screen-love-text { font-size: 15vw; padding: 10px 25px; }
+            .rose-side { font-size: 11vw; }
+            .star-decor { font-size: 4vw; }
+            .roses-frame { gap: 35px; }
+        }
+
+        @keyframes frameExplosionFocus {
+            0% {
+                opacity: 0;
+                filter: blur(40px);
+                transform: scale(0.05); 
+            }
+            30% {
+                opacity: 0.8;
+                filter: blur(15px);
+                transform: scale(0.6);
+            }
+            70% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1.12);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1);
+            }
+        }
+
+        .text-emerge {
+            animation: frameExplosionFocus 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes textBreath {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+
+        .text-breath-active {
+            opacity: 1 !important;
+            transform: scale(1);
+            animation: textBreath 3.5s infinite alternate ease-in-out;
+        }
+
+        .shockwave {
+            position: absolute;
+            border: 3px solid #ff2a4b;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99;
+            transform: translate(-50%, -50%) scale(0.1);
+            opacity: 1;
+            animation: shockwaveAnim 0.9s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes shockwaveAnim {
+            0% { transform: translate(-50%, -50%) scale(0.1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(7.5); opacity: 0; border-width: 1px; }
+        }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 42, 75, 0.35) 100%);
+            z-index: 999;
+            pointer-events: none;
+            animation: flashFade 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes flashFade {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        #wine-glass-container {
+            position: fixed;
+            right: 40px;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 15px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            user-select: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                        background-color 0.4s ease, 
+                        border-color 0.4s ease, 
+                        box-shadow 0.4s ease;
+        }
+
+        #wine-glass-container:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        #wine-liquid {
+            transition: d 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .sip-anim {
+            animation: sipTilt 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @keyframes sipTilt {
+            0% { transform: rotate(0deg) scale(1.05); }
+            30% { transform: rotate(-22deg) translateY(-6px) scale(1.08); }
+            70% { transform: rotate(-22deg) translateY(-6px) scale(1.08); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .wine-label {
+            font-size: 11px;
+            color: #ffa6b6;
+            margin-top: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .wine-drop {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #9e0018;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 25;
+            animation: dropFloat 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes dropFloat {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 100;
+            animation: floatOut 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes floatOut {
+            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--scale)) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .bottom-heart-particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            z-index: 5;
+            animation: floatUpwards var(--duration) linear forwards;
+        }
+
+        @keyframes floatUpwards {
+            0% { transform: translateY(0) translateX(0) scale(0.3) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            100% { transform: translateY(calc(-100vh - 120px)) translateX(var(--drift)) scale(var(--scale)) rotate(var(--rot)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wine-glass-container">
+        <svg width="60" height="90" viewBox="0 0 100 150" id="wine-svg">
+            <path d="M 50,100 L 50,140 M 35,140 L 65,140" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8"/>
+            <path d="M 30,30 C 25,75 35,100 50,100 C 65,100 75,75 70,30 Z" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8"/>
+            <path id="wine-liquid" d="M 31,45 C 27,75 35,98 50,98 C 65,98 73,75 69,45 Z" fill="#9e0018"/>
+        </svg>
+        <span class="wine-label">Пригубить</span>
+    </div>
+
+    <div class="container">
+        <div id="cat-container">
+            <img id="cat-image" src="" alt="Котик">
+            <div id="cat-text"></div>
+        </div>
+
+        <button id="main-button">Саша</button>
+    </div>
+
+    <div id="full-screen-love">
+        <div class="roses-frame" id="love-frame">
+            <div class="rose-side left">🌹</div>
+            <div class="center-content">
+                <div class="star-decor">✦ ✦ ✦</div>
+                <div id="full-screen-love-text">Люблю Тебя!!</div>
+                <div class="star-decor">✦ ✦ ✦</div>
+            </div>
+            <div class="rose-side right">🌹</div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let heartClicks = 0; 
+        let ambientHeartsInterval; 
+        
+        const button = document.getElementById('main-button');
+        const catContainer = document.getElementById('cat-container');
+        const catImage = document.getElementById('cat-image');
+        const catText = document.getElementById('cat-text');
+        const fullScreenLove = document.getElementById('full-screen-love');
+        const loveFrame = document.getElementById('love-frame');
+        const loveText = document.getElementById('full-screen-love-text');
+
+        const heartTypes = ['❤️', '💖', '💝', '💕', '💗', '🎈', '🌹'];
+
+        setInterval(() => {
+            spawnBottomHearts(5);
+        }, 800);
+
+        button.addEventListener('click', () => {
+            if (clickCount < 4) {
+                clickCount++;
+                handleMainFlow();
+            } else {
+                handleHeartClicks();
+            }
+        });
+
+        function handleMainFlow() {
+            if (clickCount === 1) {
+                spawnButtonHearts(25);
+                spawnBottomHearts(50);
+
+            } else if (clickCount === 2) {
+                catImage.src = 'sad_cat.jpg'; 
+                catImage.classList.remove('happy-glow');
+                catText.textContent = 'я без Тебя';
+                
+                catContainer.classList.add('visible');
+
+                spawnButtonHearts(25);
+                spawnBottomHearts(60);
+
+            } else if (clickCount === 3) {
+                catImage.style.opacity = '0';
+                
+                setTimeout(() => {
+                    catImage.src = 'happy_cat.jpg';
+                    catImage.classList.add('happy-glow');
+                    catText.textContent = 'я с Тобой';
+                    catImage.style.opacity = '1';
+                }, 300);
+
+                spawnButtonHearts(30);
+                spawnBottomHearts(80);
+
+            } else if (clickCount === 4) {
+                catContainer.classList.remove('visible');
+                button.classList.add('btn-fade-out');
+                
+                setTimeout(() => {
+                    button.innerHTML = '❤️';
+                    button.className = ''; 
+                    button.classList.add('heart-button', 'heart-entrance');
+                    
+                    setTimeout(() => {
+                        button.classList.remove('heart-entrance');
+                        button.classList.add('pulse-active');
+                    }, 800);
+                }, 600);
+
+                spawnButtonHearts(25);
+                spawnBottomHearts(100);
+            }
+        }
+
+        function handleHeartClicks() {
+            heartClicks++;
+            
+            if (heartClicks < 5) {
+                const currentScale = 1 + (heartClicks * 0.18); 
+                button.style.setProperty('--curr-scale', currentScale);
+                
+                button.classList.remove('pulse-active');
+                button.classList.add('soft-wave');
+                
+                setTimeout(() => {
+                    button.classList.remove('soft-wave');
+                    button.style.transform = `scale(${currentScale})`;
+                    
+                    if (heartClicks < 5) {
+                        button.classList.add('pulse-active');
+                    }
+                }, 550);
+
+                spawnButtonHearts(15);
+                spawnBottomHearts(25);
+            } else {
+                triggerExplosionEffects();
+            }
+        }
+
+        function triggerExplosionEffects() {
+            const flash = document.createElement('div');
+            flash.className = 'flash-overlay';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 900);
+
+            spawnShockwave();
+            spawnExplosionHearts(300);
+
+            button.style.display = 'none';
+            fullScreenLove.classList.add('visible');
+
+            loveFrame.classList.add('text-emerge');
+
+            setTimeout(() => {
+                loveFrame.classList.remove('text-emerge');
+                loveFrame.classList.add('text-breath-active');
+                loveText.classList.add('text-breath-active');
+            }, 1800);
+
+            ambientHeartsInterval = setInterval(() => {
+                spawnBottomHearts(14); 
+            }, 230);
+        }
+
+        function spawnShockwave() {
+            const btnRect = button.getBoundingClientRect();
+            const centerX = btnRect.left + btnRect.width / 2 + window.scrollX;
+            const centerY = btnRect.top + btnRect.height / 2 + window.scrollY;
+
+            const wave = document.createElement('div');
+            wave.className = 'shockwave';
+            wave.style.left = `${centerX}px`;
+            wave.style.top = `${centerY}px`;
+            document.body.appendChild(wave);
+
+            setTimeout(() => wave.remove(), 900);
+        }
+
+        function spawnExplosionHearts(count) {
+            const btnRect = button.getBoundingClientRect();
+            const centerX = btnRect.left + btnRect.width / 2 + window.scrollX;
+            const centerY = btnRect.top + btnRect.height / 2 + window.scrollY;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 550 + 60; 
+                const duration = Math.random() * 1.3 + 0.6; 
+                
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance - (Math.random() * 120); 
+                
+                const rot = Math.random() * 720 - 360; 
+                const scale = Math.random() * 2.2 + 0.5; 
+
+                heart.style.left = `${centerX}px`;
+                heart.style.top = `${centerY}px`;
+                heart.style.setProperty('--dx', `${dx}px`);
+                heart.style.setProperty('--dy', `${dy}px`);
+                heart.style.setProperty('--rot', `${rot}deg`);
+                heart.style.setProperty('--scale', scale);
+                heart.style.animationDuration = `${duration}s`;
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+        }
+
+        let wineState = 0; 
+        const wineGlass = document.getElementById('wine-glass-container');
+        const wineLiquid = document.getElementById('wine-liquid');
+
+        const winePaths = [
+            "M 31,45 C 27,75 35,98 50,98 C 65,98 73,75 69,45 Z", 
+            "M 34,65 C 32,80 38,98 50,98 C 62,98 68,80 66,65 Z", 
+            "M 40,82 C 39,90 45,98 50,98 C 55,98 61,90 60,82 Z", 
+            "" 
+        ];
+
+        wineGlass.addEventListener('click', () => {
+            if (wineGlass.classList.contains('sip-anim')) return;
+
+            wineGlass.classList.add('sip-anim');
+            setTimeout(() => {
+                wineGlass.classList.remove('sip-anim');
+            }, 900);
+
+            wineState = (wineState + 1) % 4;
+
+            setTimeout(() => {
+                if (wineState === 3) {
+                    wineLiquid.style.display = 'none';
+                } else {
+                    wineLiquid.style.display = 'block';
+                    wineLiquid.setAttribute('d', winePaths[wineState]);
+                }
+                spawnWineBubbles();
+            }, 150);
+        });
+
+        function spawnWineBubbles() {
+            const glassRect = wineGlass.getBoundingClientRect();
+            const topX = glassRect.left + 20;
+            const topY = glassRect.top + 20;
+
+            for (let i = 0; i < 8; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'wine-drop';
+                
+                const dx = (Math.random() * -110) - 20;
+                const dy = (Math.random() * -90) - 10;
+
+                drop.style.left = `${topX}px`;
+                drop.style.top = `${topY}px`;
+                drop.style.setProperty('--dx', `${dx}px`);
+                drop.style.setProperty('--dy', `${dy}px`);
+
+                document.body.appendChild(drop);
+                setTimeout(() => drop.remove(), 900);
+            }
+        }
+
+        function spawnButtonHearts(count) {
+            const btnRect = button.getBoundingClientRect();
+            const centerX = btnRect.left + btnRect.width / 2 + window.scrollX;
+            const centerY = btnRect.top + btnRect.height / 2 + window.scrollY;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distanceLimit = 160;
+                const distance = Math.random() * distanceLimit + 40; 
+                
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance - (Math.random() * 60); 
+                
+                const rot = Math.random() * 360 - 180;
+                const scale = Math.random() * 1.3 + 0.6;
+
+                heart.style.left = `${centerX}px`;
+                heart.style.top = `${centerY}px`;
+                heart.style.setProperty('--dx', `${dx}px`);
+                heart.style.setProperty('--dy', `${dy}px`);
+                heart.style.setProperty('--rot', `${rot}deg`);
+                heart.style.setProperty('--scale', scale);
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 1500);
+            }
+        }
+
+        function spawnBottomHearts(count) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bottom-heart-particle';
+                heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                
+                const startX = Math.random() * window.innerWidth;
+                const drift = (Math.random() - 0.5) * 280; 
+                const duration = Math.random() * 5 + 4; 
+                const scale = Math.random() * 1.2 + 0.4;
+                const rot = Math.random() * 360;
+
+                heart.style.left = `${startX}px`;
+                heart.style.top = `${window.innerHeight + 50}px`;
+                heart.style.setProperty('--drift', `${drift}px`);
+                heart.style.setProperty('--duration', `${duration}s`);
+                heart.style.setProperty('--scale', scale);
+                heart.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
